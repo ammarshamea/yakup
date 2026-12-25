@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+_extract
+*.log
+.DS_Store
+lighthouse-*.json
+_verify
+probe-*.png
+tsconfig.tsbuildinfo
+__pycache__/
+*.pyc
