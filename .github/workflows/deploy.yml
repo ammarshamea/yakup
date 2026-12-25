@@ -49,6 +49,10 @@ jobs:
           PAGES_BASE_PATH: ${{ steps.setup_pages.outputs.base_path }}
           NEXT_PUBLIC_BASE_PATH: ${{ steps.setup_pages.outputs.base_path }}
 
+      - name: List export files
+        if: always()
+        run: find out -maxdepth 3 \( -type f -o -type d \) | sort
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
