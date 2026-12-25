@@ -1261,23 +1261,6 @@ html.skip-intro .intro {
   pointer-events: none;
 }
 
-.intro-skip {
-  position: absolute;
-  z-index: 2;
-  bottom: 3rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(26, 23, 24, 0.42);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 999px;
-  min-height: 44px;
-  padding: 0.4rem 1rem;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .intro-logo #intro-shadow,
 .intro-logo #slat-1,
 .intro-logo #slat-2,

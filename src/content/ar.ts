@@ -22,7 +22,6 @@ export const site = {
 
 export const copy = {
   skip: "تخطي إلى المحتوى",
-  introSkip: "تخطي المقدمة",
   nav: {
     home: "الرئيسية",
     about: "من نحن",

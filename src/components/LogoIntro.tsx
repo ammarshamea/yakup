@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
-import { copy } from "@/content/ar";
 
 const KEY = "yakup-intro-seen";
 
@@ -19,7 +18,6 @@ function markIntroComplete() {
 export function LogoIntro({ svg }: Props) {
   const [visible, setVisible] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
-  const skipRef = useRef<HTMLButtonElement>(null);
   const finishing = useRef(false);
   const timeline = useRef<gsap.core.Timeline | null>(null);
 
@@ -37,13 +35,11 @@ export function LogoIntro({ svg }: Props) {
 
     document.documentElement.classList.add("intro-playing");
     document.body.style.overflow = "hidden";
-    skipRef.current?.focus();
 
     const ctx = gsap.context(() => {
       const cassette = root.querySelector(".intro-cassette-bar");
       const fabric = root.querySelector(".intro-fabric");
       const logo = root.querySelector(".intro-logo");
-      const skip = root.querySelector(".intro-skip");
       const slats = ["#intro-shadow", "#slat-1", "#slat-2", "#slat-3"]
         .map((selector) => root.querySelector(selector))
         .filter(Boolean);
@@ -90,7 +86,7 @@ export function LogoIntro({ svg }: Props) {
         });
         timeline.current = leave;
         leave
-          .to([logo, skip], { opacity: 0, duration: 0.28, ease: "power1.out" }, 0)
+          .to(logo, { opacity: 0, duration: 0.28, ease: "power1.out" }, 0)
           .to(fabric, { scaleY: 0, duration: 0.62, ease: "power2.inOut" }, 0.08)
           .to(cassette, { scaleX: 0.92, opacity: 0, duration: 0.28, ease: "power1.out" }, 0.46)
           .to(root, { opacity: 0, duration: 0.22, ease: "power1.out" }, 0.52);
@@ -115,11 +111,6 @@ export function LogoIntro({ svg }: Props) {
     };
   }, []);
 
-  function finish() {
-    const root = rootRef.current as (HTMLDivElement & { beginLeave?: () => void }) | null;
-    root?.beginLeave?.();
-  }
-
   if (!visible) return null;
 
   return (
@@ -141,9 +132,6 @@ export function LogoIntro({ svg }: Props) {
         </div>
       </div>
       <div className="intro-logo" dangerouslySetInnerHTML={{ __html: svg }} />
-      <button ref={skipRef} className="intro-skip" type="button" onClick={finish}>
-        {copy.introSkip}
-      </button>
     </div>
   );
 }
